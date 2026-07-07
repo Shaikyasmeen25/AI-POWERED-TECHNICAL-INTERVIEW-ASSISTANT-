@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      height: 100vh;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .error-message {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .success-message {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .image-container {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                  url('https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .floating {
+      animation: floating 6s ease-in-out infinite;
+    }
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+    .feature-icon {
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 50%;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body class="flex flex-col md:flex-row">
+  <!-- Left Side - Image with Floating Content -->
+  <div class="w-full md:w-1/2 image-container flex items-center justify-center p-8 md:p-12">
+    <div class="max-w-lg floating">
+      <div class="flex justify-center mb-8">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+      </div>
+      <h1 class="text-4xl font-bold mb-6 text-center text-white">AI Powered Technical Interview Assistant</h1>
+      <p class="text-xl mb-8 text-center text-gray-300">Practice coding interviews with our AI-powered assistant and land your dream tech job.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex items-center p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+          <div class="feature-icon mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="text-gray-300">Real-time feedback</span>
+        </div>
+        <div class="flex items-center p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+          <div class="feature-icon mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <span class="text-gray-300">Personalized questions</span>
+        </div>
+        <div class="flex items-center p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+          <div class="feature-icon mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <span class="text-gray-300">Detailed analytics</span>
+        </div>
+        <div class="flex items-center p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+          <div class="feature-icon mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="text-gray-300">Progress tracking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side - Login Form -->
+  <div class="w-full md:w-1/2 flex items-center justify-center p-8 bg-gray-900">
+    <div class="card w-full max-w-md p-8">
+      <!-- Login Form -->
+      <div id="loginForm">
+        <div class="flex justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white text-center mb-6">Welcome Back</h2>
+        
+        <div id="loginError" class="hidden bg-red-500 text-white p-3 rounded-md mb-4 error-message">
+          Account not found. Please sign up.
+        </div>
+        
+        <div id="loginSuccess" class="hidden bg-green-500 text-white p-3 rounded-md mb-4 success-message">
+          Login successful! Redirecting...
+        </div>
+        
+        <form onsubmit="return handleLogin(event)">
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="loginEmail">Email</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="loginEmail" 
+              type="email" 
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+          
+          <div class="mb-6">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="loginPassword">Password</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="loginPassword" 
+              type="password" 
+              placeholder="••••••••"
+              required
+            >
+          </div>
+          
+          <button 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center" 
+            type="submit"
+            id="loginButton"
+          >
+            <span id="loginButtonText">Login</span>
+            <svg id="loginSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+        
+        <div class="flex items-center justify-between mt-6">
+          <div class="flex items-center">
+            <input id="remember-me" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-600 rounded">
+            <label for="remember-me" class="ml-2 block text-sm text-gray-300">Remember me</label>
+          </div>
+          <span onclick="showForgotPasswordRequest()" class="text-sm text-blue-400 hover:text-blue-300 cursor-pointer">Forgot password?</span>
+        </div>
+        
+        
+        <p class="text-center text-gray-400 mt-6">
+          Don't have an account? 
+          <span 
+            class="text-blue-400 hover:text-blue-300 cursor-pointer font-medium" 
+            onclick="toggleForms()"
+          >
+            Sign up
+          </span>
+        </p>
+      </div>
+
+      <!-- Forgot Password Email Request Form -->
+      <div id="forgotPasswordRequestForm" class="hidden">
+        <div class="flex justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white text-center mb-6">Forgot Password</h2>
+        
+        <div id="forgotRequestError" class="hidden bg-red-500 text-white p-3 rounded-md mb-4 error-message"></div>
+        <div id="forgotRequestInfo" class="hidden bg-blue-500 text-white p-3 rounded-md mb-4 success-message"></div>
+
+        <form onsubmit="return handleForgotPasswordRequest(event)">
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="forgotEmail">Enter your registered Email</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="forgotEmail" 
+              type="email" 
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+          
+          <button 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center" 
+            type="submit"
+            id="forgotRequestButton"
+          >
+            <span id="forgotRequestButtonText">Send Reset Instructions</span>
+            <svg id="forgotRequestSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+        
+        <p class="text-center text-gray-400 mt-6">
+          Remember your password? 
+          <span 
+            class="text-blue-400 hover:text-blue-300 cursor-pointer font-medium" 
+            onclick="showLoginForm()"
+          >
+            Login
+          </span>
+        </p>
+      </div>
+
+      <!-- Reset Password Form -->
+      <div id="resetPasswordForm" class="hidden">
+        <div class="flex justify-center mb-6">
+           <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H5v-2H3v-2H1v-2h2V7a6 6 0 016-6h2a6 6 0 016 6v3zm-3 0a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2V9z" />
+           </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white text-center mb-6">Reset Your Password</h2>
+        
+        <div id="resetError" class="hidden bg-red-500 text-white p-3 rounded-md mb-4 error-message"></div>
+        <div id="resetSuccess" class="hidden bg-green-500 text-white p-3 rounded-md mb-4 success-message"></div>
+        <div id="resetInfo" class="bg-blue-500 text-white p-3 rounded-md mb-4 success-message"></div> 
+
+        <form onsubmit="return handlePasswordReset(event)">
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="resetOtp">Enter OTP</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="resetOtp" 
+              type="text" 
+              placeholder="Enter the 6-digit OTP"
+              required maxlength="6"
+            >
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="resetPassword">New Password</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="resetPassword" 
+              type="password" 
+              placeholder="••••••••"
+              required
+            >
+          </div>
+          <div class="mb-6">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="resetConfirmPassword">Confirm New Password</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="resetConfirmPassword" 
+              type="password" 
+              placeholder="••••••••"
+              required
+            >
+          </div>
+          
+          <button 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center" 
+            type="submit"
+            id="resetButton"
+          >
+            <span id="resetButtonText">Reset Password</span>
+            <svg id="resetSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+        
+        <p class="text-center text-gray-400 mt-6">
+          Return to 
+          <span 
+            class="text-blue-400 hover:text-blue-300 cursor-pointer font-medium" 
+            onclick="showLoginForm()"
+          >
+            Login
+          </span>
+        </p>
+      </div>
+      
+      <!-- Signup Form -->
+      <div id="signupForm" class="hidden">
+        <div class="flex justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white text-center mb-6">Create Account</h2>
+        
+        <div id="signupError" class="hidden bg-red-500 text-white p-3 rounded-md mb-4 error-message"></div>
+        
+        <div id="signupSuccess" class="hidden bg-green-500 text-white p-3 rounded-md mb-4 success-message">
+          Account created successfully!
+        </div>
+        
+        <form onsubmit="return handleSignup(event)">
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="signupName">Full Name</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="signupName" 
+              type="text" 
+              placeholder="John Doe"
+              required
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="signupEmail">Email</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="signupEmail" 
+              type="email" 
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="signupPassword">Password</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="signupPassword" 
+              type="password" 
+              placeholder="••••••••"
+              required
+            >
+          </div>
+          
+          <div class="mb-6">
+            <label class="block text-gray-300 text-sm font-medium mb-2" for="confirmPassword">Confirm Password</label>
+            <input 
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" 
+              id="confirmPassword" 
+              type="password" 
+              placeholder="••••••••"
+              required
+            >
+          </div>
+          
+          <button 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center" 
+            type="submit"
+            id="signupButton"
+          >
+            <span id="signupButtonText">Sign Up</span>
+            <svg id="signupSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+        
+        <p class="text-center text-gray-400 mt-6">
+          Already have an account? 
+          <span 
+            class="text-blue-400 hover:text-blue-300 cursor-pointer font-medium" 
+            onclick="toggleForms()"
+          >
+            Login
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Temporary storage for forgot password flow
+    let forgotPasswordData = { email: null, otp: null };
+
+    // Toggle between login and signup forms
+    function toggleForms() {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      
+      if (loginForm.classList.contains('hidden')) {
+        showLoginForm();
+      } else {
+        showSignupForm();
+      }
+    }
+
+    function showLoginForm() {
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('signupForm').classList.add('hidden');
+      document.getElementById('forgotPasswordRequestForm').classList.add('hidden');
+      document.getElementById('resetPasswordForm').classList.add('hidden');
+      resetMessages();
+      // Clear forgot password temp data
+      forgotPasswordData = { email: null, otp: null };
+    }
+
+    function showSignupForm() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('signupForm').classList.remove('hidden');
+      document.getElementById('forgotPasswordRequestForm').classList.add('hidden');
+      document.getElementById('resetPasswordForm').classList.add('hidden');
+      resetMessages();
+    }
+
+    function showForgotPasswordRequest() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('signupForm').classList.add('hidden');
+      document.getElementById('forgotPasswordRequestForm').classList.remove('hidden');
+      document.getElementById('resetPasswordForm').classList.add('hidden');
+      resetMessages();
+    }
+    
+    function resetMessages() {
+      // Login messages
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginSuccess').classList.add('hidden');
+      // Signup messages
+      document.getElementById('signupError').classList.add('hidden');
+      document.getElementById('signupSuccess').classList.add('hidden');
+      // Forgot password messages
+      document.getElementById('forgotRequestError').classList.add('hidden');
+      document.getElementById('forgotRequestInfo').classList.add('hidden');
+      // Reset password messages
+      document.getElementById('resetError').classList.add('hidden');
+      document.getElementById('resetSuccess').classList.add('hidden');
+      document.getElementById('resetInfo').classList.add('hidden');
+    }
+
+    // Handle login form submission
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const loginError = document.getElementById('loginError');
+      const loginSuccess = document.getElementById('loginSuccess');
+      const loginButton = document.getElementById('loginButton');
+      const loginButtonText = document.getElementById('loginButtonText');
+      const loginSpinner = document.getElementById('loginSpinner');
+      
+      // Show loading state
+      loginButton.disabled = true;
+      loginButtonText.textContent = 'Authenticating...';
+      loginSpinner.classList.remove('hidden');
+      
+      // Get users from localStorage or initialize empty array
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      
+      // Check if user exists
+      const user = users.find(user => user.email === email && user.password === password);
+      
+      // Simulate API call delay
+      setTimeout(() => {
+        if (user) {
+          // Successful login
+          loginSuccess.classList.remove('hidden');
+          loginError.classList.add('hidden');
+          
+          // Store current user in localStorage
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          
+          // Redirect to dashboard after 1.5 seconds
+          setTimeout(() => {
+            window.location.href = "selectLanguage.html";
+          }, 1500);
+        } else {
+          // Show error message
+          loginError.classList.remove('hidden');
+          loginSuccess.classList.add('hidden');
+        }
+        
+        // Reset button state
+        loginButton.disabled = false;
+        loginButtonText.textContent = 'Login';
+        loginSpinner.classList.add('hidden');
+      }, 1000);
+    }
+    
+    // Handle signup form submission
+    function handleSignup(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const signupError = document.getElementById('signupError');
+      const signupSuccess = document.getElementById('signupSuccess');
+      const signupButton = document.getElementById('signupButton');
+      const signupButtonText = document.getElementById('signupButtonText');
+      const signupSpinner = document.getElementById('signupSpinner');
+      
+      // Show loading state
+      signupButton.disabled = true;
+      signupButtonText.textContent = 'Creating account...';
+      signupSpinner.classList.remove('hidden');
+      signupError.classList.add('hidden'); // Hide previous errors
+      signupSuccess.classList.add('hidden'); // Hide previous success
+
+      // Simple validation: Password match
+      if (password !== confirmPassword) {
+        signupError.textContent = "Passwords don't match!";
+        signupError.classList.remove('hidden');
+        // Reset button state on error
+        signupButton.disabled = false;
+        signupButtonText.textContent = 'Sign Up';
+        signupSpinner.classList.add('hidden');
+        return; // Stop execution
+      }
+
+      // Get existing users or initialize empty array
+      let users = [];
+      try {
+          const storedUsers = localStorage.getItem('users');
+          if (storedUsers) {
+              users = JSON.parse(storedUsers);
+              // Ensure users is always an array
+              if (!Array.isArray(users)) {
+                  console.warn("Stored 'users' is not an array. Resetting.");
+                  users = [];
+              }
+          }
+      } catch (e) {
+          console.error("Error parsing users from localStorage:", e);
+          users = []; // Start fresh if parsing fails
+      }
+
+      // Check if email already exists
+      if (users.some(user => user.email === email)) {
+        signupError.textContent = "Email already registered!";
+        signupError.classList.remove('hidden');
+        // Reset button state on error
+        signupButton.disabled = false;
+        signupButtonText.textContent = 'Sign Up';
+        signupSpinner.classList.add('hidden');
+        return; // Stop execution
+      }
+
+      // Simulate API call delay (or processing time)
+      setTimeout(() => {
+        try {
+            // Add new user
+            const newUser = {
+              name,
+              email,
+              // IMPORTANT: In a real app, hash the password here!
+              // Never store plain text passwords.
+              password // Storing plain text for demo purposes ONLY
+            };
+
+            users.push(newUser);
+
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Show success message
+            signupSuccess.classList.remove('hidden');
+            signupError.classList.add('hidden');
+
+            // Clear form
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+
+            // Reset button state
+            signupButton.disabled = false;
+            signupButtonText.textContent = 'Sign Up';
+            signupSpinner.classList.add('hidden');
+
+            // Switch to login form after 2 seconds
+            setTimeout(() => {
+              signupSuccess.classList.add('hidden');
+              showLoginForm();
+            }, 2000);
+
+        } catch (e) {
+            console.error("Error saving users to localStorage:", e);
+            signupError.textContent = "Failed to save user data. Storage might be full or permission denied.";
+            signupError.classList.remove('hidden');
+            // Reset button state on error
+            signupButton.disabled = false;
+            signupButtonText.textContent = 'Sign Up';
+            signupSpinner.classList.add('hidden');
+        }
+      }, 1000); // Simulate 1 second delay
+    }
+
+    // Handle forgot password email request
+    function handleForgotPasswordRequest(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('forgotEmail').value;
+      const requestError = document.getElementById('forgotRequestError');
+      const requestInfo = document.getElementById('forgotRequestInfo');
+      const requestButton = document.getElementById('forgotRequestButton');
+      const requestButtonText = document.getElementById('forgotRequestButtonText');
+      const requestSpinner = document.getElementById('forgotRequestSpinner');
+
+      requestError.classList.add('hidden');
+      requestInfo.classList.add('hidden');
+      
+      // Show loading state
+      requestButton.disabled = true;
+      requestButtonText.textContent = 'Checking...';
+      requestSpinner.classList.remove('hidden');
+      
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const userExists = users.some(user => user.email === email);
+      
+      // Simulate check delay
+      setTimeout(() => {
+        if (userExists) {
+          // Generate fake OTP
+          const fakeOtp = Math.floor(100000 + Math.random() * 900000).toString();
+          forgotPasswordData = { email: email, otp: fakeOtp };
+          
+          // Show OTP info message and switch forms
+          document.getElementById('resetInfo').textContent = `Simulation: OTP ${fakeOtp} sent to ${email}. Enter it below.`;
+          document.getElementById('resetInfo').classList.remove('hidden');
+          
+          document.getElementById('forgotPasswordRequestForm').classList.add('hidden');
+          document.getElementById('resetPasswordForm').classList.remove('hidden');
+          
+        } else {
+          requestError.textContent = "Email not found in our records.";
+          requestError.classList.remove('hidden');
+        }
+        
+        // Reset button state
+        requestButton.disabled = false;
+        requestButtonText.textContent = 'Send Reset Instructions';
+        requestSpinner.classList.add('hidden');
+      }, 1000);
+    }
+
+    // Handle password reset submission
+    function handlePasswordReset(event) {
+      event.preventDefault();
+      
+      const otp = document.getElementById('resetOtp').value;
+      const newPassword = document.getElementById('resetPassword').value;
+      const confirmPassword = document.getElementById('resetConfirmPassword').value;
+      const resetError = document.getElementById('resetError');
+      const resetSuccess = document.getElementById('resetSuccess');
+      const resetButton = document.getElementById('resetButton');
+      const resetButtonText = document.getElementById('resetButtonText');
+      const resetSpinner = document.getElementById('resetSpinner');
+
+      resetError.classList.add('hidden');
+      resetSuccess.classList.add('hidden');
+      
+      // Show loading state
+      resetButton.disabled = true;
+      resetButtonText.textContent = 'Resetting...';
+      resetSpinner.classList.remove('hidden');
+
+      // Validation
+      if (otp !== forgotPasswordData.otp) {
+        resetError.textContent = "Invalid OTP.";
+        resetError.classList.remove('hidden');
+        resetButton.disabled = false;
+        resetButtonText.textContent = 'Reset Password';
+        resetSpinner.classList.add('hidden');
+        return;
+      }
+      
+      if (newPassword !== confirmPassword) {
+        resetError.textContent = "New passwords don't match.";
+        resetError.classList.remove('hidden');
+        resetButton.disabled = false;
+        resetButtonText.textContent = 'Reset Password';
+        resetSpinner.classList.add('hidden');
+        return;
+      }
+      
+      // Simulate update delay
+      setTimeout(() => {
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let userUpdated = false;
+        
+        users = users.map(user => {
+          if (user.email === forgotPasswordData.email) {
+            user.password = newPassword; // Update the password
+            userUpdated = true;
+          }
+          return user;
+        });
+        
+        if (userUpdated) {
+          localStorage.setItem('users', JSON.stringify(users));
+          resetSuccess.textContent = "Password successfully reset! Redirecting to login...";
+          resetSuccess.classList.remove('hidden');
+          
+          // Redirect to login after 2 seconds
+          setTimeout(() => {
+            showLoginForm();
+          }, 2000);
+          
+        } else {
+          // Should not happen if email check passed earlier, but handle anyway
+          resetError.textContent = "An error occurred. Could not find user to update.";
+          resetError.classList.remove('hidden');
+          resetButton.disabled = false;
+          resetButtonText.textContent = 'Reset Password';
+          resetSpinner.classList.add('hidden');
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
